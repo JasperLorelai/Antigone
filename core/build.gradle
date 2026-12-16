@@ -5,11 +5,26 @@ plugins {
 dependencies {
     implementation("io.papermc.paper:paper-api:26.1.1.build.+")
 
-    shadow(project(path: ":spells")) {transitive = false}
-    shadow(project(path: ":nms:shared")) {transitive = false}
-    shadow(project(path: ":nms:v26_1_1")) {transitive = false}
-    shadow(project(path: ":nms:v26_2")) {transitive = false}
-    shadow(project(path: ":nms:v26_3")) {transitive = false}
+    shadow(project(
+        path: ":spells",
+        configuration: "runtimeElements"
+    )) {transitive = false}
+    shadow(project(
+        path: ":nms:shared",
+        configuration: "runtimeElements"
+    )) {transitive = false}
+    shadow(project(
+        path: ":nms:v26_1_1",
+        configuration: "runtimeElements"
+    )) {transitive = false}
+    shadow(project(
+        path: ":nms:v26_2",
+        configuration: "runtimeElements"
+    )) {transitive = false}
+    shadow(project(
+        path: ":nms:v26_3",
+        configuration: "runtimeElements"
+    )) {transitive = false}
 
     shadow("org.bstats:bstats-bukkit:3.2.1")
     shadow("io.github.classgraph:classgraph:4.8.184")
