@@ -25,6 +25,10 @@ dependencies {
         path: ":nms:v26_3",
         configuration: "runtimeElements"
     )) {transitive = false}
+    shadow(project(
+            path: ":nms:v26_4",
+            configuration: "runtimeElements"
+    )) {transitive = false}
 
     shadow("org.bstats:bstats-bukkit:3.2.1")
     shadow("io.github.classgraph:classgraph:4.8.184")
