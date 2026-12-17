@@ -133,7 +133,9 @@ import net.minecraft.world.entity.monster.spider.CaveSpider;
 import net.minecraft.world.entity.monster.spider.Spider;
 import net.minecraft.world.entity.monster.warden.Warden;
 import net.minecraft.world.entity.monster.zombie.Drowned;
+import net.minecraft.world.entity.monster.zombie.Frostbite;
 import net.minecraft.world.entity.monster.zombie.Husk;
+import net.minecraft.world.entity.monster.zombie.RangedZombie;
 import net.minecraft.world.entity.monster.zombie.Zombie;
 import net.minecraft.world.entity.monster.zombie.ZombieVillager;
 import net.minecraft.world.entity.monster.zombie.ZombifiedPiglin;
@@ -163,7 +165,9 @@ import net.minecraft.world.entity.projectile.hurtingprojectile.windcharge.Abstra
 import net.minecraft.world.entity.projectile.hurtingprojectile.windcharge.BreezeWindCharge;
 import net.minecraft.world.entity.projectile.hurtingprojectile.windcharge.WindCharge;
 import net.minecraft.world.entity.projectile.throwableitemprojectile.AbstractThrownPotion;
+import net.minecraft.world.entity.projectile.throwableitemprojectile.IceBall;
 import net.minecraft.world.entity.projectile.throwableitemprojectile.Snowball;
+import net.minecraft.world.entity.projectile.throwableitemprojectile.ThrowableBallProjectile;
 import net.minecraft.world.entity.projectile.throwableitemprojectile.ThrowableItemProjectile;
 import net.minecraft.world.entity.projectile.throwableitemprojectile.ThrownEgg;
 import net.minecraft.world.entity.projectile.throwableitemprojectile.ThrownEnderpearl;
@@ -267,6 +271,7 @@ public class EntityMap {
 		map.put("fishing_hook", FishingHook.class);
 		map.put("fox", Fox.class);
 		map.put("frog", Frog.class);
+		map.put("frostbite", Frostbite.class);
 		map.put("ghast", Ghast.class);
 		map.put("giant", Giant.class);
 		map.put("glow_item_frame", GlowItemFrame.class);
@@ -278,6 +283,7 @@ public class EntityMap {
 		map.put("hoglin", Hoglin.class);
 		map.put("horse", Horse.class);
 		map.put("husk", Husk.class);
+		map.put("ice_ball", IceBall.class);
 		map.put("illusioner", Illusioner.class);
 		map.put("interaction", Interaction.class);
 		map.put("iron_golem", IronGolem.class);
@@ -326,6 +332,7 @@ public class EntityMap {
 		map.put("rabbit", Rabbit.class);
 		map.put("raft", Raft.class);
 		map.put("raider", Raider.class);
+		map.put("ranged_zombie", RangedZombie.class);
 		map.put("ravager", Ravager.class);
 		map.put("salmon", Salmon.class);
 		map.put("sheep", Sheep.class);
@@ -350,6 +357,7 @@ public class EntityMap {
 		map.put("tadpole", Tadpole.class);
 		map.put("tamable_animal", TamableAnimal.class);
 		map.put("text_display", Display.TextDisplay.class);
+		map.put("throwable_ball_projectile", ThrowableBallProjectile.class);
 		map.put("throwable_item_projectile", ThrowableItemProjectile.class);
 		map.put("throwable_projectile", ThrowableProjectile.class);
 		map.put("thrown_egg", ThrownEgg.class);

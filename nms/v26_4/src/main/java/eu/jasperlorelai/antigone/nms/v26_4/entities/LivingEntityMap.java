@@ -113,7 +113,9 @@ import net.minecraft.world.entity.monster.spider.CaveSpider;
 import net.minecraft.world.entity.monster.spider.Spider;
 import net.minecraft.world.entity.monster.warden.Warden;
 import net.minecraft.world.entity.monster.zombie.Drowned;
+import net.minecraft.world.entity.monster.zombie.Frostbite;
 import net.minecraft.world.entity.monster.zombie.Husk;
+import net.minecraft.world.entity.monster.zombie.RangedZombie;
 import net.minecraft.world.entity.monster.zombie.Zombie;
 import net.minecraft.world.entity.monster.zombie.ZombieVillager;
 import net.minecraft.world.entity.monster.zombie.ZombifiedPiglin;
@@ -174,6 +176,7 @@ public class LivingEntityMap {
 		map.put("evoker", Evoker.class);
 		map.put("fox", Fox.class);
 		map.put("frog", Frog.class);
+		map.put("frostbite", Frostbite.class);
 		map.put("ghast", Ghast.class);
 		map.put("giant", Giant.class);
 		map.put("glow_squid", GlowSquid.class);
@@ -209,6 +212,7 @@ public class LivingEntityMap {
 		map.put("pufferfish", Pufferfish.class);
 		map.put("rabbit", Rabbit.class);
 		map.put("raider", Raider.class);
+		map.put("ranged_zombie", RangedZombie.class);
 		map.put("ravager", Ravager.class);
 		map.put("salmon", Salmon.class);
 		map.put("sheep", Sheep.class);

@@ -13,7 +13,7 @@ import eu.jasperlorelai.antigone.nms.shared.parameters.AntigoneParameter;
 import eu.jasperlorelai.antigone.nms.v26_4.parameters.MobParameters_v26_4;
 import eu.jasperlorelai.antigone.nms.shared.parameters.config.FloatParameter;
 import eu.jasperlorelai.antigone.nms.shared.parameters.config.DoubleParameter;
-import eu.jasperlorelai.antigone.nms.shared.parameters.config.IntegerParameter;
+import eu.jasperlorelai.antigone.nms.shared.parameters.config.IntSupplierParameter;
 
 @Name("antigone_ranged_attack")
 @WrapVanillaGoal.Exact(net.minecraft.world.entity.ai.goal.RangedAttackGoal.class)
@@ -25,9 +25,9 @@ public class RangedAttackGoal extends AntigoneGoal {
 			// double mobSpeed
 			new DoubleParameter("mob-speed"),
 			// int minIntervalTicks
-			new IntegerParameter("min-interval-ticks"),
+			new IntSupplierParameter("min-interval-ticks", 20),
 			// int maxIntervalTicks
-			new IntegerParameter("max-interval-ticks"),
+			new IntSupplierParameter("max-interval-ticks", 20),
 			// float maxShootRange
 			new FloatParameter("max-shoot-range")
 	);
