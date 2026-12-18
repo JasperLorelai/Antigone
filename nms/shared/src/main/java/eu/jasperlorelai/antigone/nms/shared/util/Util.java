@@ -8,6 +8,7 @@ public class Util {
 
 	private static final Map<String, String> VERSION_REMAP = new LinkedHashMap<>() {{
 		put("26.1.2", "26.1.1");
+		put("26.4.1", "26.4");
 	}};
 
 	private static final Map<String, List<String>> REVERSE_VERSION_MAP = new HashMap<>();
@@ -15,7 +16,7 @@ public class Util {
 		for (Map.Entry<String, String> entry : VERSION_REMAP.entrySet()) {
 			String from = entry.getKey();
 			String to = entry.getValue();
-			REVERSE_VERSION_MAP.computeIfAbsent(to, k -> new ArrayList<>()).add(from);
+			REVERSE_VERSION_MAP.computeIfAbsent(to, _ -> new ArrayList<>()).add(from);
 		}
 	}
 
