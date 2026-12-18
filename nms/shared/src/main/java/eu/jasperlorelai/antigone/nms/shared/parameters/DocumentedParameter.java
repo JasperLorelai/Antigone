@@ -2,18 +2,19 @@ package eu.jasperlorelai.antigone.nms.shared.parameters;
 
 import com.google.gson.JsonObject;
 
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
+import org.jspecify.annotations.NullMarked;
 
 import eu.jasperlorelai.antigone.nms.shared.util.Default;
 
-public abstract class DocumentedParameter<T, D> extends AntigoneParameter<T, D> {
+@NullMarked
+public abstract class DocumentedParameter<T, D extends @Nullable Object> extends AntigoneParameter<T, D> {
 
-	public DocumentedParameter(@NotNull T type) {
+	public DocumentedParameter(T type) {
 		this(type, null);
 	}
 
-	public DocumentedParameter(@NotNull T type, @Nullable Default<D> def) {
+	public DocumentedParameter(T type, @Nullable Default<D> def) {
 		super(type, def);
 	}
 

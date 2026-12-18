@@ -112,9 +112,7 @@ public abstract class AntigoneDocs {
 					if (baseParameter instanceof DummyParameter<?>) continue;
 					if (baseParameter instanceof SameLevelParameter) continue;
 
-					JsonObject data = baseParameter.document();
-					if (data == null) throw new IllegalStateException("Missing documentation setup for parameter: " + baseParameter.getClass().getName());
-					parameterDocs.add(data);
+					parameterDocs.add(baseParameter.document());
 				}
 
 				// Maybe MobParameter wasn't used? Target then is the outer Entity class.

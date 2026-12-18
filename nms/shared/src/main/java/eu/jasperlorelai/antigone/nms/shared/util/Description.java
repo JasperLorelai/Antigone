@@ -4,47 +4,51 @@ import java.util.Collection;
 import java.lang.reflect.Array;
 import java.util.function.Function;
 
-import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.Nullable;
+import org.jspecify.annotations.NullMarked;
 
+@NullMarked
 public final class Description {
 
 	private static final String JD_URL = "https://jasperlorelai.eu/paperdocs/";
 
-	private static String docsLink(@NotNull Class<?> clazz, @NotNull String urlSuffix) {
+	private static String docsLink(Class<?> clazz, String urlSuffix) {
 		return hyperlink(ofClass(clazz), JD_URL + urlSuffix + ".html");
 	}
 
-	private static String dotsToSlashes(@NotNull String string) {
+	private static String dotsToSlashes(String string) {
 		return string.replaceAll("\\.", "/");
 	}
 
-	public static String hyperlink(@NotNull String text, @NotNull String url) {
+	public static String hyperlink(String text, String url) {
 		return "[" + text + "](" + url + ")";
 	}
 
-	public static String ofClass(@NotNull Class<?> bukkitClass) {
+	public static String ofClass(Class<?> bukkitClass) {
 		return bukkitClass.getSimpleName().replaceAll("([a-z])([A-Z])", "$1 $2");
 	}
 
-	public static String ofFields(@NotNull String prefix, @NotNull Class<?> bukkitClass) {
+	public static String ofFields(String prefix, Class<?> bukkitClass) {
 		return prefix + ofFields(bukkitClass);
 	}
 
-	public static String ofFields(@NotNull Class<?> bukkitClass) {
+	public static String ofFields(Class<?> bukkitClass) {
 		return docsLink(bukkitClass, "-/" + dotsToSlashes(bukkitClass.getName()));
 	}
 
-	public static String ofEntityInterface(@NotNull String prefix, @NotNull Class<?> bukkitClass) {
+	public static String ofEntityInterface(String prefix, Class<?> bukkitClass) {
 		return prefix + ofEntityInterface(bukkitClass);
 	}
 
-	public static String ofEntityInterface(@NotNull Class<?> bukkitClass) {
+	public static String ofEntityInterface(Class<?> bukkitClass) {
 		return docsLink(bukkitClass, "org.bukkit.entity/" + dotsToSlashes(bukkitClass.getName()).replaceAll("(.*/)(\\w+)", "$1class-use/$2"));
 	}
 
 	public static class List {
 
+		@Nullable
 		private String prefix;
+		@Nullable
 		private Conjunction conjunction;
 
 		private List() {}

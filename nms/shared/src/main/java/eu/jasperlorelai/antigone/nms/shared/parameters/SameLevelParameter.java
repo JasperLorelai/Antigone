@@ -8,8 +8,13 @@ import net.minecraft.world.level.Level;
 
 import org.bukkit.craftbukkit.CraftWorld;
 
+import org.jspecify.annotations.Nullable;
+import org.jspecify.annotations.NullMarked;
+
+@NullMarked
 public class SameLevelParameter extends ClassParameter<Level> {
 
+	@Nullable
 	private static SameLevelParameter instance;
 
 	private SameLevelParameter() {
@@ -31,6 +36,7 @@ public class SameLevelParameter extends ClassParameter<Level> {
 	}
 
 	@Override
+	@Nullable
 	public String documentType() {
 		return null; // Unused
 	}

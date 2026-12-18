@@ -2,8 +2,8 @@ package eu.jasperlorelai.antigone.nms.shared.parameters.modifiers;
 
 import com.google.gson.JsonObject;
 
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
+import org.jspecify.annotations.NullMarked;
 
 import org.bukkit.configuration.ConfigurationSection;
 
@@ -14,15 +14,16 @@ import eu.jasperlorelai.antigone.nms.shared.util.ConfigKey;
 import eu.jasperlorelai.antigone.nms.shared.util.Description;
 import eu.jasperlorelai.antigone.nms.shared.parameters.DocumentedParameter;
 
+@NullMarked
 public abstract class ModifierParameter<T, D> extends DocumentedParameter<Class<T>, D> {
 
 	private final String name;
 
-	public ModifierParameter(@NotNull @ConfigKey String name, @NotNull Class<T> type) {
+	public ModifierParameter(@ConfigKey String name, Class<T> type) {
 		this(name, type, null);
 	}
 
-	public ModifierParameter(@NotNull @ConfigKey String name, @NotNull Class<T> type, @Nullable Default<D> def) {
+	public ModifierParameter(@ConfigKey String name, Class<T> type, @Nullable Default<D> def) {
 		super(type, def);
 		this.name = name;
 	}

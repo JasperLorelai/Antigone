@@ -2,7 +2,7 @@ package eu.jasperlorelai.antigone.nms.shared.parameters.config;
 
 import java.util.function.IntSupplier;
 
-import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NullMarked;
 
 import com.nisovin.magicspells.util.config.ConfigDataUtil;
 
@@ -10,9 +10,10 @@ import eu.jasperlorelai.antigone.nms.shared.util.Default;
 import eu.jasperlorelai.antigone.nms.shared.util.ConfigKey;
 import eu.jasperlorelai.antigone.nms.shared.parameters.PrimitiveConfigParameter;
 
+@NullMarked
 public class IntSupplierParameter extends PrimitiveConfigParameter<IntSupplier> {
 
-	public IntSupplierParameter(@NotNull @ConfigKey String name, int def) {
+	public IntSupplierParameter(@ConfigKey String name, int def) {
 		this(name, new Default<>(() -> def, String.valueOf(def)));
 	}
 

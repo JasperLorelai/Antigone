@@ -1,17 +1,18 @@
 package eu.jasperlorelai.antigone.nms.shared.parameters;
 
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
+import org.jspecify.annotations.NullMarked;
 
 import eu.jasperlorelai.antigone.nms.shared.util.Default;
 
-public abstract class ClassParameter<T> extends AntigoneParameter<Class<T>, T> {
+@NullMarked
+public abstract class ClassParameter<T> extends AntigoneParameter<Class<T>, @Nullable T> {
 
-	public ClassParameter(@NotNull Class<T> type, @Nullable Default<T> def) {
+	public ClassParameter(Class<T> type, @Nullable Default<T> def) {
 		super(type, def);
 	}
 
-	public ClassParameter(@NotNull Class<T> type) {
+	public ClassParameter(Class<T> type) {
 		this(type, null);
 	}
 

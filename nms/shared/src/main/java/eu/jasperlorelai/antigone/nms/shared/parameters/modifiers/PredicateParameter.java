@@ -5,8 +5,8 @@ import org.bukkit.entity.Mob;
 
 import java.util.function.Predicate;
 
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
+import org.jspecify.annotations.NullMarked;
 
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.EntitySelector;
@@ -16,14 +16,15 @@ import com.nisovin.magicspells.castmodifiers.ModifierSet;
 import eu.jasperlorelai.antigone.nms.shared.util.Default;
 import eu.jasperlorelai.antigone.nms.shared.util.ConfigKey;
 
+@NullMarked
 @SuppressWarnings("rawtypes")
 public class PredicateParameter<E extends LivingEntity> extends ModifierParameter<Predicate, Predicate<E>> {
 
-	public PredicateParameter(@NotNull @ConfigKey String name) {
+	public PredicateParameter(@ConfigKey String name) {
 		this(name, null);
 	}
 
-	public PredicateParameter(@NotNull @ConfigKey String name, @Nullable Default<Predicate<E>> def) {
+	public PredicateParameter(@ConfigKey String name, @Nullable Default<Predicate<E>> def) {
 		super(name, Predicate.class, def);
 	}
 

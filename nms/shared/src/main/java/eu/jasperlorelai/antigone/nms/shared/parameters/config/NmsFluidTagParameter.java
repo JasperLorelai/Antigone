@@ -4,8 +4,8 @@ import java.util.Map;
 import java.util.HashMap;
 import java.lang.reflect.Field;
 
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
+import org.jspecify.annotations.NullMarked;
 
 import net.minecraft.tags.TagKey;
 import net.minecraft.tags.FluidTags;
@@ -17,6 +17,7 @@ import eu.jasperlorelai.antigone.nms.shared.util.Description;
 import eu.jasperlorelai.antigone.nms.shared.util.ConfigSupplier;
 import eu.jasperlorelai.antigone.nms.shared.parameters.ConfigParameter;
 
+@NullMarked
 @SuppressWarnings({"rawtypes", "unchecked"})
 public class NmsFluidTagParameter extends ConfigParameter<Class<TagKey>, TagKey<Fluid>> {
 
@@ -34,11 +35,11 @@ public class NmsFluidTagParameter extends ConfigParameter<Class<TagKey>, TagKey<
 		TAGS.get(string.toUpperCase())
 	);
 
-	public NmsFluidTagParameter(@NotNull @ConfigKey String name) {
+	public NmsFluidTagParameter(@ConfigKey String name) {
 		this(name, null);
 	}
 
-	public NmsFluidTagParameter(@NotNull @ConfigKey String name, @Nullable Default<TagKey<Fluid>> def) {
+	public NmsFluidTagParameter(@ConfigKey String name, @Nullable Default<TagKey<Fluid>> def) {
 		super(name, TagKey.class, supplier, def);
 	}
 

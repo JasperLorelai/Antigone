@@ -4,27 +4,35 @@ import org.bukkit.Sound;
 import org.bukkit.Registry;
 import org.bukkit.NamespacedKey;
 
+import net.kyori.adventure.key.Key;
+
 import net.minecraft.sounds.SoundEvent;
 
-import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.Nullable;
+import org.jspecify.annotations.NullMarked;
 
 import eu.jasperlorelai.antigone.nms.shared.util.ConfigKey;
 import eu.jasperlorelai.antigone.nms.shared.util.Description;
 import eu.jasperlorelai.antigone.nms.shared.util.ConfigSupplier;
 import eu.jasperlorelai.antigone.nms.shared.versioned.holders.RegistryResolverHolder;
 
+@NullMarked
 public class NmsSoundEventParameter extends NmsRegistryParameter<Class<SoundEvent>, SoundEvent, SoundEvent> {
 
-	public NmsSoundEventParameter(@ConfigKey @NotNull String name) {
+	public NmsSoundEventParameter(@ConfigKey String name) {
 		super(name, SoundEvent.class);
 	}
 
 	@Override
-	public ConfigSupplier<SoundEvent> getSupplier() {
-		return ConfigSupplier.fromString(string -> getVanillaResolver().apply(getBukkitResolver().apply(string)));
+	public ConfigSupplier<@Nullable SoundEvent> getSupplier() {
+		return ConfigSupplier.fromString(string -> {
+			Key value = getBukkitResolver().apply(string);
+			if (value == null) return null;
+
+			return getVanillaResolver().apply(value);
+		});
 	}
 
-	@NotNull
 	@Override
 	public BukkitResolver getBukkitResolver() {
 		return string -> {
@@ -37,7 +45,6 @@ public class NmsSoundEventParameter extends NmsRegistryParameter<Class<SoundEven
 		};
 	}
 
-	@NotNull
 	@Override
 	public VanillaResolver<SoundEvent> getVanillaResolver() {
 		return RegistryResolverHolder.getInstance().soundEvent();

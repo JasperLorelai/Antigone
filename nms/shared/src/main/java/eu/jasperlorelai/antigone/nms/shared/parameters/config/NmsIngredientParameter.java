@@ -4,8 +4,8 @@ import java.util.*;
 import java.lang.reflect.Field;
 import java.util.function.Predicate;
 
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
+import org.jspecify.annotations.NullMarked;
 
 import com.destroystokyo.paper.MaterialTags;
 import com.destroystokyo.paper.MaterialSetTag;
@@ -25,8 +25,11 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import eu.jasperlorelai.antigone.nms.shared.util.*;
 import eu.jasperlorelai.antigone.nms.shared.versioned.holders.RegistryResolverHolder;
 
+@NullMarked
+@SuppressWarnings("rawtypes")
 public class NmsIngredientParameter extends NmsRegistryParameter<Class<Predicate>, Predicate<ItemStack>, Item> {
 
+	@Nullable
 	private final Collection<ItemLike> defaultItems;
 
 	private static final Map<String, Tag<Material>> MATERIAL_TAGS = new HashMap<>();
@@ -39,6 +42,8 @@ public class NmsIngredientParameter extends NmsRegistryParameter<Class<Predicate
 		} catch (ExceptionInInitializerError | IllegalAccessException ignored) {}
 	}
 
+
+	@Nullable
 	private static Tag<Material> getMaterialTag(String string) {
 		Tag<Material> tag = MATERIAL_TAGS.get(string.toUpperCase());
 		if (tag != null) return tag;
@@ -52,11 +57,11 @@ public class NmsIngredientParameter extends NmsRegistryParameter<Class<Predicate
 		return Bukkit.getTag(Tag.REGISTRY_ITEMS, key, Material.class);
 	}
 
-	public NmsIngredientParameter(@NotNull @ConfigKey String name) {
+	public NmsIngredientParameter(@ConfigKey String name) {
 		this(name, null);
 	}
 
-	public NmsIngredientParameter(@NotNull @ConfigKey String name, @Nullable Collection<ItemLike> def) {
+	public NmsIngredientParameter(@ConfigKey String name, @Nullable Collection<ItemLike> def) {
 		super(name, Predicate.class);
 		defaultItems = def;
 	}
@@ -70,7 +75,7 @@ public class NmsIngredientParameter extends NmsRegistryParameter<Class<Predicate
 	}
 
 	@Override
-	public ConfigSupplier<Predicate<ItemStack>> getSupplier() {
+	public ConfigSupplier<@Nullable Predicate<ItemStack>> getSupplier() {
 		return ConfigSupplier.fromList(list -> {
 			List<ItemLike> itemLikes = new ArrayList<>();
 			for (String string : list) {
@@ -89,6 +94,7 @@ public class NmsIngredientParameter extends NmsRegistryParameter<Class<Predicate
 		});
 	}
 
+	@Nullable
 	private Ingredient fromMaterials(Collection<ItemLike> itemLikes) {
 		if (Util.isNotBootstrapped()) return null;
 		return Ingredient.of(itemLikes.stream()
@@ -99,13 +105,11 @@ public class NmsIngredientParameter extends NmsRegistryParameter<Class<Predicate
 		);
 	}
 
-	@Nullable
 	@Override
 	public BukkitResolver getBukkitResolver() {
-		return null;
+		return _ -> null;
 	}
 
-	@NotNull
 	@Override
 	public VanillaResolver<Item> getVanillaResolver() {
 		return RegistryResolverHolder.getInstance().item();
@@ -125,22 +129,25 @@ public class NmsIngredientParameter extends NmsRegistryParameter<Class<Predicate
 
 	public static class ItemLike {
 
+		@Nullable
 		private Material material;
+		@Nullable
 		private VanillaTag vanillaTag;
+		@Nullable
 		private Tag<Material> paperTag;
 
-		public ItemLike(@NotNull Material material) {
+		public ItemLike(Material material) {
 			this.material = material;
 		}
 
-		public ItemLike(@NotNull Tag<Material> paperTag) {
+		public ItemLike(Tag<Material> paperTag) {
 			this.paperTag = paperTag;
 		}
 
 		/**
 		 * @param stringKey Provide tag key as string, so that it's available when not bootstrapped (when generating docs).
 		 */
-		public ItemLike(@NotNull TagKey<Item> tagKey, @NotNull String stringKey) {
+		public ItemLike(TagKey<Item> tagKey, String stringKey) {
 			this.vanillaTag = new VanillaTag(tagKey, stringKey);
 		}
 

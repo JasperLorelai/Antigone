@@ -2,13 +2,15 @@ package eu.jasperlorelai.antigone.nms.shared.parameters;
 
 import com.google.gson.JsonObject;
 
-import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.Nullable;
+import org.jspecify.annotations.NullMarked;
 
 import eu.jasperlorelai.antigone.nms.shared.util.Default;
 
+@NullMarked
 public class DummyParameter<T> extends ClassParameter<T> {
 
-	public DummyParameter(@NotNull Class<T> type, @NotNull T def) {
+	public DummyParameter(Class<T> type, T def) {
 		this(type, new Default<>(def));
 	}
 
@@ -22,6 +24,7 @@ public class DummyParameter<T> extends ClassParameter<T> {
 	}
 
 	@Override
+	@Nullable
 	public String documentType() {
 		return null; // Unused
 	}

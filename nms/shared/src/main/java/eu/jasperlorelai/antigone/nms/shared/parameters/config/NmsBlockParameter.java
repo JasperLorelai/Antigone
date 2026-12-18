@@ -2,7 +2,10 @@ package eu.jasperlorelai.antigone.nms.shared.parameters.config;
 
 import org.bukkit.Material;
 
-import org.jetbrains.annotations.NotNull;
+import net.kyori.adventure.key.Key;
+
+import org.jspecify.annotations.Nullable;
+import org.jspecify.annotations.NullMarked;
 
 import net.minecraft.world.level.block.Block;
 
@@ -11,18 +14,23 @@ import eu.jasperlorelai.antigone.nms.shared.util.Description;
 import eu.jasperlorelai.antigone.nms.shared.util.ConfigSupplier;
 import eu.jasperlorelai.antigone.nms.shared.versioned.holders.RegistryResolverHolder;
 
+@NullMarked
 public class NmsBlockParameter extends NmsRegistryParameter<Class<Block>, Block, Block> {
 
-	public NmsBlockParameter(@NotNull @ConfigKey String name) {
+	public NmsBlockParameter(@ConfigKey String name) {
 		super(name, Block.class);
 	}
 
 	@Override
-	public ConfigSupplier<Block> getSupplier() {
-		return ConfigSupplier.fromString(string -> getVanillaResolver().apply(getBukkitResolver().apply(string)));
+	public ConfigSupplier<@Nullable Block> getSupplier() {
+		return ConfigSupplier.fromString(string -> {
+			Key value = getBukkitResolver().apply(string);
+			if (value == null) return null;
+
+			return getVanillaResolver().apply(value);
+		});
 	}
 
-	@NotNull
 	@Override
 	public BukkitResolver getBukkitResolver() {
 		return string -> {
@@ -31,7 +39,6 @@ public class NmsBlockParameter extends NmsRegistryParameter<Class<Block>, Block,
 		};
 	}
 
-	@NotNull
 	@Override
 	public VanillaResolver<Block> getVanillaResolver() {
 		return RegistryResolverHolder.getInstance().block();

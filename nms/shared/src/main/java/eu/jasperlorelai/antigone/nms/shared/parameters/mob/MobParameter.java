@@ -2,24 +2,27 @@ package eu.jasperlorelai.antigone.nms.shared.parameters.mob;
 
 import com.google.gson.JsonObject;
 
+import org.jspecify.annotations.Nullable;
 import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NullMarked;
 
 import org.bukkit.craftbukkit.entity.CraftMob;
 
 import eu.jasperlorelai.antigone.nms.shared.parameters.ClassParameter;
 
-public class MobParameter<T> extends ClassParameter<T> {
+@NullMarked
+public class MobParameter<T extends @Nullable Object> extends ClassParameter<@NotNull T> {
 
 	private final String description;
-	private final MobConverter<T> converter;
+	private final MobConverter<@Nullable T> converter;
 
-	public MobParameter(@NotNull Class<T> nmsType, @NotNull String description, @NotNull MobConverter<T> converter) {
+	public MobParameter(Class<@NotNull T> nmsType, String description, MobConverter<@Nullable T> converter) {
 		super(nmsType);
 		this.description = description;
 		this.converter = converter;
 	}
 
-	public static <M> MobParameter<M> of(Class<M> nmsClass, String description, Class<?> ...withInterfaces) {
+	public static <M> MobParameter<@Nullable M> of(Class<M> nmsClass, String description, Class<?> @Nullable...withInterfaces) {
 		return new MobParameter<>(nmsClass, description, mob -> {
 			try {
 				M entity = nmsClass.cast(((CraftMob) mob).getHandle());
@@ -38,6 +41,7 @@ public class MobParameter<T> extends ClassParameter<T> {
 		return description;
 	}
 
+	@Nullable
 	public T fromBukkit(org.bukkit.entity.Mob mob) {
 		return converter.fromBukkit(mob);
 	}
@@ -48,6 +52,7 @@ public class MobParameter<T> extends ClassParameter<T> {
 	}
 
 	@Override
+	@Nullable
 	public String documentType() {
 		return null; // Unused
 	}
