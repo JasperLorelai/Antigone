@@ -2,6 +2,8 @@ package eu.jasperlorelai.antigone.nms.v26_1_1.versioned;
 
 import net.kyori.adventure.key.Key;
 
+import org.jspecify.annotations.NullMarked;
+
 import net.minecraft.world.item.Item;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.resources.Identifier;
@@ -11,6 +13,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import eu.jasperlorelai.antigone.nms.shared.versioned.types.RegistryResolver;
 import eu.jasperlorelai.antigone.nms.shared.parameters.config.NmsRegistryParameter.VanillaResolver;
 
+@NullMarked
 public class RegistryResolver_v26_1_1 extends RegistryResolver<Identifier> {
 
 	@Override

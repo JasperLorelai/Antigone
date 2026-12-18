@@ -4,6 +4,8 @@ import java.util.List;
 
 import org.bukkit.entity.Mob;
 
+import org.jspecify.annotations.NonNull;
+
 import com.nisovin.magicspells.util.Name;
 import com.nisovin.magicspells.util.SpellData;
 
@@ -32,7 +34,7 @@ public class BreakDoorGoal extends AntigoneGoal {
 	}
 
 	@Override
-	public List<AntigoneParameter<?, ?>> getParameters() {
+	public @NonNull List<AntigoneParameter<?, ?>> getParameters() {
 		return parameters;
 	}
 

@@ -4,6 +4,8 @@ import java.util.List;
 
 import org.bukkit.entity.Mob;
 
+import org.jetbrains.annotations.NotNull;
+
 import net.minecraft.tags.TagKey;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.world.damagesource.DamageType;
@@ -39,7 +41,7 @@ public class PanicGoal extends AntigoneGoal {
 	}
 
 	@Override
-	public List<AntigoneParameter<?, ?>> getParameters() {
+	public @NotNull List<AntigoneParameter<?, ?>> getParameters() {
 		return parameters;
 	}
 
